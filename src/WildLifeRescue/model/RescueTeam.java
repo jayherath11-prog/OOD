@@ -6,49 +6,47 @@ import WildLifeRescue.exceptions.InvalidStatusChangeException;
 import WildLifeRescue.exceptions.InvalidTeamException;
 import WildLifeRescue.exceptions.TeamUnavailableException;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
-public class RescueTeam {
+public class RescueTeam{
     private final String teamId;
-    private final List<String> members;
+    private final List<String> teamMembers;
     private final Set<AnimalType> animalCategories;
-    private final Set<String> skills;
+    private final Set<String> rescueSkills;
     private final Set<String> equipment;
     private final int maxSimultaneousIncidents;
-    private TeamStatus status;
+    private TeamStatus currentStatus;
     private int currentWorkload;
 
-    public RescueTeam(String teamId, List<String> members, Set<AnimalType> animalCategories,
-                      Set<String> skills, Set<String> equipment, int maxSimultaneousIncidents)
-            throws InvalidTeamException {
-
-        if (teamId == null || teamId.isBlank()) {
-            throw new InvalidTeamException("Team ID is required.");
+    // Constructor for registering a new team
+    public RescueTeam(String teamId, List<String> teamMembers, Set<AnimalType> animalCategories, Set<String> rescueSkills,
+                      Set<String> equipment, int maxSimultaneousIncidents) throws InvalidTeamException{
+        if(teamId == null || teamId.isBlank()){
+            throw new InvalidTeamException("Require a team Id to register a team.");
         }
-        List<String> cleanedMembers = cleanMembers(members);
-        if (cleanedMembers.isEmpty()) {
-            throw new InvalidTeamException("Team " + teamId.trim() + " must have at least one member.");
+        String trimmedTeamId = teamId.trim();
+        List<String> cleanedMembers = cleanMembers(teamMembers);
+        if(cleanedMembers.isEmpty()){
+            throw new InvalidTeamException("Team "+trimmedTeamId+" must have at least one member.");
         }
-        if (animalCategories == null || animalCategories.isEmpty()) {
-            throw new InvalidTeamException("Team " + teamId.trim() + " must handle at least one animal category.");
+        if(animalCategories == null || animalCategories.isEmpty()){
+            throw new InvalidTeamException("Team "+trimmedTeamId+" must have at least one animal category.");
         }
-        if (maxSimultaneousIncidents < 1) {
+        if(maxSimultaneousIncidents<1){
             throw new InvalidTeamException("Maximum simultaneous incidents must be at least 1.");
         }
 
-        this.teamId = teamId.trim();
-        this.members = cleanedMembers;
+        this.teamId = trimmedTeamId;
+        this.teamMembers = cleanedMembers;
         this.animalCategories = new HashSet<>(animalCategories);
-        this.skills = normalise(skills);
+        this.rescueSkills = normalise(rescueSkills);
         this.equipment = normalise(equipment);
         this.maxSimultaneousIncidents = maxSimultaneousIncidents;
-        this.status = TeamStatus.AVAILABLE;
+        this.currentStatus = TeamStatus.AVAILABLE;
         this.currentWorkload = 0;
     }
+
+    // Constructor to crate objects using the csv file
 
     public RescueTeam(String teamId, List<String> members, Set<AnimalType> animalCategories,
                       Set<String> skills, Set<String> equipment, int maxSimultaneousIncidents,
@@ -69,44 +67,49 @@ public class RescueTeam {
 
         this.currentWorkload = currentWorkload;
         if (status == TeamStatus.UNAVAILABLE) {
-            this.status = TeamStatus.UNAVAILABLE;
+            this.currentStatus = TeamStatus.UNAVAILABLE;
         } else if (currentWorkload == maxSimultaneousIncidents) {
-            this.status = TeamStatus.ASSIGNED;
+            this.currentStatus = TeamStatus.ASSIGNED;
         } else {
-            this.status = status;
+            this.currentStatus = status;
         }
     }
 
-    private static List<String> cleanMembers(List<String> members) {
-        List<String> cleaned = new ArrayList<>();
-        if (members != null) {
-            for (String member : members) {
-                if (member != null && !member.isBlank()) {
-                    cleaned.add(member.trim());
-                }
+    // A helper method to clean the member names
+    private static List<String> cleanMembers(List<String> members){
+        List<String> cleanedTeam = new ArrayList<>();
+        if(members == null){
+            return cleanedTeam;
+        }
+        for(String member:members){
+            if(member != null && !(member.isBlank())){
+                cleanedTeam.add(member.trim());
             }
         }
-        return cleaned;
+        return cleanedTeam;
     }
 
-    private static Set<String> normalise(Set<String> items) {
-        Set<String> cleaned = new HashSet<>();
-        if (items != null) {
-            for (String item : items) {
-                if (item != null && !item.isBlank()) {
-                    cleaned.add(item.trim().toLowerCase());
-                }
+    //A helper method to normalize skills and equipment
+    private static Set<String> normalise(Set<String> items){
+        Set<String> cleanedItems = new HashSet<>();
+        if(items == null){
+            return cleanedItems;
+        }
+        for(String item:items){
+            if(item != null && !(item.isBlank())){
+                cleanedItems.add(item.trim().toLowerCase());
             }
         }
-        return cleaned;
+        return cleanedItems;
     }
 
+    // Getters
     public String getTeamId() {
         return teamId;
     }
 
     public List<String> getMembers() {
-        return Collections.unmodifiableList(members);
+        return Collections.unmodifiableList(teamMembers);
     }
 
     public Set<AnimalType> getAnimalCategories() {
@@ -114,7 +117,7 @@ public class RescueTeam {
     }
 
     public Set<String> getSkills() {
-        return Collections.unmodifiableSet(skills);
+        return Collections.unmodifiableSet(rescueSkills);
     }
 
     public Set<String> getEquipment() {
@@ -126,13 +129,14 @@ public class RescueTeam {
     }
 
     public synchronized TeamStatus getStatus() {
-        return status;
+        return currentStatus;
     }
 
     public synchronized int getCurrentWorkload() {
         return currentWorkload;
     }
 
+    // Methods to check whether the team has necessary requirements and to return True or Fals
     public boolean canHandle(AnimalType type) {
         return type != null && animalCategories.contains(type);
     }
@@ -142,7 +146,7 @@ public class RescueTeam {
     }
 
     public boolean hasSkills(Set<String> required) {
-        return skills.containsAll(normalise(required));
+        return rescueSkills.containsAll(normalise(required));
     }
 
     public Set<String> getMissingEquipment(Set<String> required) {
@@ -152,11 +156,12 @@ public class RescueTeam {
     }
 
     public synchronized boolean isAvailable() {
-        return status != TeamStatus.UNAVAILABLE && currentWorkload < maxSimultaneousIncidents;
+        return currentStatus != TeamStatus.UNAVAILABLE && currentWorkload < maxSimultaneousIncidents;
     }
 
+    // A method to change the workload of the team when a new incident is assigned
     public synchronized void addIncident() throws TeamUnavailableException {
-        if (status == TeamStatus.UNAVAILABLE) {
+        if (currentStatus == TeamStatus.UNAVAILABLE) {
             throw new TeamUnavailableException("Team " + teamId + " is unavailable.");
         }
         if (currentWorkload >= maxSimultaneousIncidents) {
@@ -165,19 +170,21 @@ public class RescueTeam {
         }
         currentWorkload++;
         if (currentWorkload == maxSimultaneousIncidents) {
-            status = TeamStatus.ASSIGNED;
+            currentStatus = TeamStatus.ASSIGNED;
         }
     }
 
+    // A method to change the workload of the team when an assigned incident is completed
     public synchronized void completeIncident() {
         if (currentWorkload > 0) {
             currentWorkload--;
         }
-        if (status == TeamStatus.ASSIGNED && currentWorkload < maxSimultaneousIncidents) {
-            status = TeamStatus.AVAILABLE;
+        if (currentStatus == TeamStatus.ASSIGNED && currentWorkload < maxSimultaneousIncidents) {
+            currentStatus = TeamStatus.AVAILABLE;
         }
     }
 
+    // A method to change the current status by the rescue team
     public synchronized void setStatus(TeamStatus newStatus) throws InvalidStatusChangeException {
         if (newStatus == null) {
             throw new InvalidStatusChangeException("A new team status is required.");
@@ -190,18 +197,19 @@ public class RescueTeam {
                 throw new InvalidStatusChangeException("Team " + teamId
                         + " has active incidents. Complete them before marking the team unavailable.");
             }
-            status = TeamStatus.UNAVAILABLE;
+            currentStatus = TeamStatus.UNAVAILABLE;
         } else {
-            status = (currentWorkload >= maxSimultaneousIncidents) ? TeamStatus.ASSIGNED : TeamStatus.AVAILABLE;
+            currentStatus = (currentWorkload >= maxSimultaneousIncidents) ? TeamStatus.ASSIGNED : TeamStatus.AVAILABLE;
         }
     }
 
+    // to string method
     @Override
     public synchronized String toString() {
-        return teamId + " [" + status + ", " + currentWorkload + "/" + maxSimultaneousIncidents
-                + " incidents] Members: " + members
+        return teamId + " [" + currentStatus + ", " + currentWorkload + "/" + maxSimultaneousIncidents
+                + " incidents] Members: " + teamMembers
                 + " | Animals: " + animalCategories
-                + " | Skills: " + skills
+                + " | Skills: " + rescueSkills
                 + " | Equipment: " + equipment;
     }
 }
