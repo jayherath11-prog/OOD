@@ -1,0 +1,12 @@
+teamId,members,animalCategories,skills,equipment,maxIncidents,status,workload
+T01,Ann Perera;Ben Silva,BIRD,bird handling,net;animal carrier,3,AVAILABLE,0
+T02,Chris Fernando;Dilini Jayasinghe,MAMMAL,climbing;mammal handling,climbing equipment;animal carrier,2,AVAILABLE,0
+T03,Kasun Bandara;Nimali Wijesekara;Ravi Kumar,BIRD;MAMMAL;REPTILE,climbing;bird handling;snake handling,climbing equipment;net;snake hook;animal carrier,3,AVAILABLE,1
+T04,Sahan Dias,REPTILE,snake handling,snake hook;gloves,2,UNAVAILABLE,0
+T05,Tharushi Gunawardena;Amal Rajapaksha,BIRD;MAMMAL,bird handling;mammal handling,net;animal carrier,2,ASSIGNED,2
+T06,Ishara Mendis,MAMMAL,,,1,AVAILABLE,0
+T07,Fake Team,FISH,swimming,boat,2,AVAILABLE,0
+T08,Nadun Silva,BIRD,bird handling,net,abc,AVAILABLE,0
+T02,Copy Person,BIRD,bird handling,net,2,AVAILABLE,0
+T09,Short Row,BIRD
+T10,Over Worked,MAMMAL,mammal handling,animal carrier,2,AVAILABLE,5
