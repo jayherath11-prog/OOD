@@ -39,7 +39,7 @@ public class IncidentManager {
         incidents.clear();
         loadWarnings.clear();
 
-        List<Incident> loaded = repository.loadAll();
+        List<Incident> loaded = repository.loadFile();
         loadWarnings.addAll(repository.getWarnings());
 
         Map<String, RescueTeam> teamsById = new HashMap<>();

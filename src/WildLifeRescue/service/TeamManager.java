@@ -29,7 +29,7 @@ public class TeamManager {
         teams.clear();
         loadWarnings.clear();
 
-        for (RescueTeam team : repository.loadAll()) {
+        for (RescueTeam team : repository.loadFile()) {
             teams.put(key(team.getTeamId()), team);
         }
         loadWarnings.addAll(repository.getWarnings());
