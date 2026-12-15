@@ -104,7 +104,7 @@ public abstract class AbstractCsvRepository<T> {
             }
             try (BufferedWriter writer = Files.newBufferedWriter(file)) {
                 writer.write(getHeader());
-                writer.write("--------------------------------------------------------------------");
+                writer.newLine();
                 for (T item : items) {
                     writer.write(toCsvLine(item));
                     writer.newLine();
