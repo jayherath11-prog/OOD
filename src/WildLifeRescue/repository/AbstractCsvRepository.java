@@ -58,10 +58,10 @@ public abstract class AbstractCsvRepository<T> {
     }
 
     // Reads the file line by line and returns all valid objects; bad rows are skipped and recorded as warnings
-    public synchronized List<T> loadAll() throws DataFileException {
+    public synchronized List<T> loadFile() throws DataFileException {
         warningMessages.clear();
         List<T> items = new ArrayList<>();
-        Set<String> seenIds = new HashSet<>();
+        Set<String> idsSeen = new HashSet<>();
 
         if (!Files.exists(file)) {
             return items;
@@ -80,7 +80,7 @@ public abstract class AbstractCsvRepository<T> {
                 try {
                     T item = parseLine(line, lineNumber);
                     String id = getId(item);
-                    if (!seenIds.add(id)) {
+                    if (!idsSeen.add(id)) {
                         warningMessages.add("Line " + lineNumber + ": duplicate ID " + id + ", row skipped.");
                     } else {
                         items.add(item);
@@ -104,7 +104,7 @@ public abstract class AbstractCsvRepository<T> {
             }
             try (BufferedWriter writer = Files.newBufferedWriter(file)) {
                 writer.write(getHeader());
-                writer.newLine();
+                writer.write("--------------------------------------------------------------------");
                 for (T item : items) {
                     writer.write(toCsvLine(item));
                     writer.newLine();

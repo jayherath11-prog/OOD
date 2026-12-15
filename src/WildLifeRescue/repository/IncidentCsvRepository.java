@@ -32,9 +32,9 @@ public class IncidentCsvRepository extends AbstractCsvRepository<Incident> {
 
     // Clears the old team links, then uses the shared loading logic from the parent class
     @Override
-    public synchronized List<Incident> loadAll() throws DataFileException {
+    public synchronized List<Incident> loadFile() throws DataFileException {
         assignedTeamIds.clear();
-        return super.loadAll();
+        return super.loadFile();
     }
 
     // Returns the team ID saved for an incident, or null if it has none

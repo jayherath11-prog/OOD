@@ -14,7 +14,7 @@ import java.util.Set;
 
 public class TeamCsvRepository extends AbstractCsvRepository<RescueTeam> {
 
-    private static final int COLUMN_COUNT = 8;
+    private static final int COLUMN_NUM = 8;
 
     public TeamCsvRepository(String path) {
         super(path);
@@ -52,9 +52,9 @@ public class TeamCsvRepository extends AbstractCsvRepository<RescueTeam> {
     @Override
     protected RescueTeam parseLine(String line, int lineNumber) throws InvalidCsvDataException {
         String[] columns = line.split(",", -1);
-        if (columns.length != COLUMN_COUNT) {
+        if (columns.length != COLUMN_NUM) {
             throw new InvalidCsvDataException(lineNumber,
-                    "Expected " + COLUMN_COUNT + " columns but found " + columns.length + ".");
+                    "Expected " + COLUMN_NUM + " columns but found " + columns.length + ".");
         }
 
         try {
