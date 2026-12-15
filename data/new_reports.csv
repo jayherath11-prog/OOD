@@ -1,0 +1,11 @@
+animalType,condition,location,locationRisk,numberOfAnimals,immediateDanger,specialRequirements,requiredSkills,reporterName,reporterPhone,reporterEmail
+BIRD,INJURED,Kollupitiya Junction,HIGH,1,YES,net,bird handling,Amaya Perera,0771010101,
+MAMMAL,TRAPPED,Rooftop at 10 Park Street,HIGH,1,YES,climbing equipment,climbing,Dinesh Silva,0712020202,dinesh@gmail.com
+REPTILE,DISPLACED,Garden at 5 Lake Drive,MODERATE,1,NO,snake hook,snake handling,Chamari Fernando,0753030303,
+BIRD,ABANDONED,Town Hall Colombo 7,LOW,4,NO,,,Sunil Jayasena,0764040404,
+MAMMAL,INJURED,Havelock Road,MODERATE,2,NO,animal carrier,,Rashmi Wijeratne,0725050505,
+BIRD,DISPLACED,Beira Lake,LOW,1,NO,,,Kamal Dias,0786060606,
+MAMMAL,ABANDONED,Narahenpita Market,LOW,3,NO,animal carrier,,Lakmini Herath,0707070707,
+REPTILE,INJURED,Wellawatte Canal,HIGH,1,YES,snake hook;gloves,snake handling,Nimal Gunasekara,0778080808,
+FISH,INJURED,Galle Face,LOW,1,NO,,,Bad Row,0779090909,
+BIRD,INJURED,,LOW,1,NO,,,No Location,0771212121,
